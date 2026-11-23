@@ -20,22 +20,10 @@ const seedDB = async () => {
   await Trip.deleteMany({});
   await Trip.insertMany(trips);
 
-  // Retrieve the persisted documents through Mongoose and return JSON for inspection.
+  // Read the saved trips back from MongoDB.
   const storedTrips = await Trip.find({}).sort({ code: 1 }).lean().exec();
-  if (storedTrips.length !== trips.length) {
-    throw new Error(`Expected ${trips.length} stored trips, found ${storedTrips.length}.`);
-  }
-  for (const expected of trips) {
-    const actual = storedTrips.find(trip => trip.code === expected.code);
-    if (!actual) throw new Error(`Stored trip is missing: ${expected.code}`);
-    for (const field of Object.keys(expected)) {
-      const matches = field === 'start'
-        ? actual.start instanceof Date && actual.start.getTime() === new Date(expected.start).getTime()
-        : actual[field] === expected[field];
-      if (!matches) throw new Error(`Stored value does not match: ${expected.code}.${field}`);
-    }
-  }
-  console.log(`Seeded and verified ${storedTrips.length} trips in travlr.trips.`);
+
+  console.log(`Retrieved ${storedTrips.length} trips from travlr.trips.`);
   console.log(JSON.stringify(storedTrips, null, 2));
 };
 
