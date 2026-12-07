@@ -1,0 +1,45 @@
+<div class="mb-4">
+    <button
+      type="button"
+      class="btn btn-info"
+      [disabled]="loading || deleting"
+      (click)="addTrip()">
+      Add Trip
+    </button>
+  </div>
+  
+  <div
+    *ngIf="errorMessage"
+    class="alert alert-danger"
+    role="alert">
+    {{ errorMessage }}
+  </div>
+  
+  <p *ngIf="loading" class="text-muted" role="status">
+    Loading trips...
+  </p>
+  
+  <p *ngIf="deleting" class="text-muted" role="status">
+    Deleting trip...
+  </p>
+  
+  <p
+    *ngIf="!loading && !deleting && !errorMessage"
+    class="text-muted">
+    {{ message }}
+  </p>
+  
+  <div class="row g-4">
+    <div
+      *ngFor="let trip of trips"
+      class="col-12 col-md-6 col-lg-4">
+  
+      <app-trip-card
+        [trip]="trip"
+        [busy]="loading || deleting"
+        (deleteRequested)="deleteTrip($event)"
+        class="d-block h-100">
+      </app-trip-card>
+  
+    </div>
+  </div>
