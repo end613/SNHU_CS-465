@@ -19,6 +19,7 @@ import { Trip } from '../models/trip';
 export class TripCardComponent implements OnInit {
   @Input('trip') trip!: Trip;
   @Input() busy = false;
+  @Input() canManage = false;
 
   @Output() deleteRequested = new EventEmitter<Trip>();
 
@@ -27,7 +28,7 @@ export class TripCardComponent implements OnInit {
   ngOnInit(): void {}
 
   public editTrip(trip: Trip): void {
-    if (this.busy) {
+    if (this.busy || !this.canManage) {
       return;
     }
 
@@ -36,7 +37,7 @@ export class TripCardComponent implements OnInit {
   }
 
   public requestDelete(): void {
-    if (!this.busy) {
+    if (!this.busy && this.canManage) {
       this.deleteRequested.emit(this.trip);
     }
   }

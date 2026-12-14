@@ -25,7 +25,9 @@
       </div>
     </div>
   
-    <div class="card-footer bg-transparent d-flex gap-2">
+    <div
+        *ngIf="canManage"
+        class="card-footer bg-transparent d-flex gap-2">
       <button
         type="button"
         class="btn btn-info"

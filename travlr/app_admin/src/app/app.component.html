@@ -1,8 +1,30 @@
+
 <nav class="navbar bg-light mb-4">
   <div class="container">
     <a class="navbar-brand" routerLink="/">
       {{ title }}
     </a>
+
+    <div class="d-flex align-items-center gap-3">
+
+      @if (authenticationService.isLoggedIn()) {
+        <span class="navbar-text">
+          Welcome, {{ authenticationService.getCurrentUser()?.name }}
+        </span>
+
+        <button
+          type="button"
+          class="btn btn-outline-secondary"
+          (click)="logout()">
+          Logout
+        </button>
+      } @else {
+        <a class="btn btn-outline-primary" routerLink="/login">
+          Login
+        </a>
+      }
+
+    </div>
   </div>
 </nav>
 

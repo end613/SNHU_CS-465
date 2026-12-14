@@ -1,4 +1,6 @@
-<div class="mb-4">
+<div
+  *ngIf="authenticationService.isLoggedIn()"
+  class="mb-4">
     <button
       type="button"
       class="btn btn-info"
@@ -37,9 +39,10 @@
       <app-trip-card
         [trip]="trip"
         [busy]="loading || deleting"
+        [canManage]="authenticationService.isLoggedIn()"
         (deleteRequested)="deleteTrip($event)"
         class="d-block h-100">
-      </app-trip-card>
+    </app-trip-card>
   
     </div>
   </div>

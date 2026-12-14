@@ -2,6 +2,8 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Trip } from '../models/trip';
+import { AuthResponse } from '../models/auth-response';
+import { LoginCredentials, RegisterCredentials } from '../models/user';
 
 @Injectable({
   providedIn: 'root'
@@ -42,4 +44,20 @@ export class TripDataService {
 
     return this.http.delete<void>(url);
   }
+
+
+  login(credentials: LoginCredentials): Observable<AuthResponse> {
+  return this.http.post<AuthResponse>(
+    `${this.apiBaseUrl}/login`,
+    credentials
+  );
+  }
+
+  register(credentials: RegisterCredentials): Observable<AuthResponse> {
+  return this.http.post<AuthResponse>(
+    `${this.apiBaseUrl}/register`,
+    credentials
+  );
+  }
+
 }

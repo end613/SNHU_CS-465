@@ -46,6 +46,7 @@ process.on('SIGTERM', () => {
 });
 
 require('./travlr');
+require('./user');
 
 mongoose.connect(dbURI, { serverSelectionTimeoutMS: 5000 }).catch(err => {
   console.error('Initial MongoDB connection failed:', err.message);
