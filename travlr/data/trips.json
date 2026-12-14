@@ -28,5 +28,25 @@
     "start": "2021-06-21T08:00:00Z",
     "resort": "Coral Sands, 5 stars",
     "perPerson": "1999.00"
+  },
+  {
+    "code": "JPN270615",
+    "name": "Okinawa Premium Getaway",
+    "length": "10 nights / 11 days",
+    "start": "2027-06-15T00:00:00.000Z",
+    "resort": "Okinawa Beach Resort",
+    "perPerson": "2999.00",
+    "image": "reef1.jpg",
+    "description": "Extended premium Okinawa vacation with additional island excursions and beachfront accommodation."
+  },
+  {
+    "code": "PHL270801",
+    "name": "Palawan Island Getaway",
+    "length": "6 nights / 7 days",
+    "start": "2027-08-01T00:00:00.000Z",
+    "resort": "Palawan Beach Resort",
+    "perPerson": "1899.00",
+    "image": "reef2.jpg",
+    "description": "Explore tropical islands, limestone cliffs, coral reefs, and pristine beaches in the Philippines."
   }
 ]
