@@ -1,0 +1,184 @@
+<div class="row">
+    <div class="col-12 col-md-8 col-lg-6">
+      <h2 class="mb-3">Add Trip</h2>
+  
+      <p class="text-muted">All fields are required.</p>
+  
+      <div
+        *ngIf="errorMessage"
+        class="alert alert-danger"
+        role="alert">
+        {{ errorMessage }}
+      </div>
+  
+      <form
+        *ngIf="addForm"
+        [formGroup]="addForm"
+        (ngSubmit)="onSubmit()"
+        novalidate>
+  
+        <div class="mb-3">
+          <label for="code" class="form-label">Trip Code</label>
+          <input
+            id="code"
+            type="text"
+            formControlName="code"
+            class="form-control"
+            placeholder="AZUR270115"
+            required
+            [class.is-invalid]="submitted && f['code'].invalid">
+  
+          <div
+            *ngIf="submitted && f['code'].invalid"
+            class="invalid-feedback">
+            Trip code is required.
+          </div>
+        </div>
+  
+        <div class="mb-3">
+          <label for="name" class="form-label">Trip Name</label>
+          <input
+            id="name"
+            type="text"
+            formControlName="name"
+            class="form-control"
+            placeholder="Azure Cove"
+            required
+            [class.is-invalid]="submitted && f['name'].invalid">
+  
+          <div
+            *ngIf="submitted && f['name'].invalid"
+            class="invalid-feedback">
+            Trip name is required.
+          </div>
+        </div>
+  
+        <div class="mb-3">
+          <label for="length" class="form-label">Length</label>
+          <input
+            id="length"
+            type="text"
+            formControlName="length"
+            class="form-control"
+            placeholder="5 nights / 6 days"
+            required
+            [class.is-invalid]="submitted && f['length'].invalid">
+  
+          <div
+            *ngIf="submitted && f['length'].invalid"
+            class="invalid-feedback">
+            Trip length is required.
+          </div>
+        </div>
+  
+        <div class="mb-3">
+          <label for="start" class="form-label">Start Date</label>
+          <input
+            id="start"
+            type="date"
+            formControlName="start"
+            class="form-control"
+            required
+            [class.is-invalid]="submitted && f['start'].invalid">
+  
+          <div
+            *ngIf="submitted && f['start'].invalid"
+            class="invalid-feedback">
+            Start date is required.
+          </div>
+        </div>
+  
+        <div class="mb-3">
+          <label for="resort" class="form-label">Resort</label>
+          <input
+            id="resort"
+            type="text"
+            formControlName="resort"
+            class="form-control"
+            placeholder="Azure Cove, 4 stars"
+            required
+            [class.is-invalid]="submitted && f['resort'].invalid">
+  
+          <div
+            *ngIf="submitted && f['resort'].invalid"
+            class="invalid-feedback">
+            Resort is required.
+          </div>
+        </div>
+  
+        <div class="mb-3">
+          <label for="perPerson" class="form-label">
+            Price Per Person (USD)
+          </label>
+          <input
+            id="perPerson"
+            type="text"
+            inputmode="decimal"
+            formControlName="perPerson"
+            class="form-control"
+            placeholder="1499.00"
+            required
+            [class.is-invalid]="submitted && f['perPerson'].invalid">
+  
+          <div
+            *ngIf="submitted && f['perPerson'].invalid"
+            class="invalid-feedback">
+            Enter a price such as 1499.00, without a dollar sign or commas.
+          </div>
+        </div>
+  
+        <div class="mb-3">
+          <label for="image" class="form-label">Image Filename</label>
+          <input
+            id="image"
+            type="text"
+            formControlName="image"
+            class="form-control"
+            placeholder="reef1.jpg"
+            required
+            [class.is-invalid]="submitted && f['image'].invalid">
+  
+          <div
+            *ngIf="submitted && f['image'].invalid"
+            class="invalid-feedback">
+            Image filename is required.
+          </div>
+        </div>
+  
+        <div class="mb-4">
+          <label for="description" class="form-label">Description</label>
+          <textarea
+            id="description"
+            formControlName="description"
+            class="form-control"
+            rows="5"
+            required
+            [class.is-invalid]="submitted && f['description'].invalid">
+          </textarea>
+  
+          <div
+            *ngIf="submitted && f['description'].invalid"
+            class="invalid-feedback">
+            Description is required.
+          </div>
+        </div>
+  
+        <div class="d-flex gap-2">
+          <button
+            type="submit"
+            class="btn btn-info"
+            [disabled]="saving">
+            {{ saving ? 'Saving...' : 'Save' }}
+          </button>
+  
+          <button
+            type="button"
+            class="btn btn-outline-secondary"
+            routerLink="/"
+            [disabled]="saving">
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>

@@ -1,0 +1,52 @@
+[
+  {
+    "name": "Gale Reef",
+    "image": "reef1.jpg",
+    "description": "<p>Spend five days at Emerald Bay. Follow a local guide along the reef in the morning, then head back to the beach for lunch.</p><p>Four nights at the resort, snorkeling equipment and a guided boat trip are included.</p>",
+    "code": "GALR210214",
+    "length": "4 nights / 5 days",
+    "start": "2021-02-14T08:00:00Z",
+    "resort": "Emerald Bay, 3 stars",
+    "perPerson": "799.00"
+  },
+  {
+    "name": "Dawson’s Reef",
+    "image": "reef2.jpg",
+    "description": "<p>Take a morning boat ride from Blue Lagoon to the sheltered waters of Dawson’s Reef.</p><p>Watch for sea turtles along the coral ledge, then spend the afternoon exploring the coastline by kayak.</p>",
+    "code": "DAWR210315",
+    "length": "4 nights / 5 days",
+    "start": "2021-03-15T08:00:00Z",
+    "resort": "Blue Lagoon, 4 stars",
+    "perPerson": "1199.00"
+  },
+  {
+    "name": "Claire’s Reef",
+    "image": "reef3.jpg",
+    "description": "<p>Explore the clear waters off Coral Sands with a small group and a local dive guide.</p><p>Visit two reef sites by boat and enjoy a sunset dinner on the last evening of your stay.</p>",
+    "code": "CLAR210621",
+    "length": "4 nights / 5 days",
+    "start": "2021-06-21T08:00:00Z",
+    "resort": "Coral Sands, 5 stars",
+    "perPerson": "1999.00"
+  },
+  {
+    "code": "JPN270615",
+    "name": "Okinawa Premium Getaway",
+    "length": "10 nights / 11 days",
+    "start": "2027-06-15T00:00:00.000Z",
+    "resort": "Okinawa Beach Resort",
+    "perPerson": "2999.00",
+    "image": "reef1.jpg",
+    "description": "Extended premium Okinawa vacation with additional island excursions and beachfront accommodation."
+  },
+  {
+    "code": "PHL270801",
+    "name": "Palawan Island Getaway",
+    "length": "6 nights / 7 days",
+    "start": "2027-08-01T00:00:00.000Z",
+    "resort": "Palawan Beach Resort",
+    "perPerson": "1899.00",
+    "image": "reef2.jpg",
+    "description": "Explore tropical islands, limestone cliffs, coral reefs, and pristine beaches in the Philippines."
+  }
+]
